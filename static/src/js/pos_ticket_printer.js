@@ -1,0 +1,39 @@
+/** @odoo-module */
+
+import { PosTicketPrinterPlugin } from "@point_of_sale/app/plugins/pos_ticket_printer_plugin";
+import { patch } from "@web/core/utils/patch";
+
+patch(PosTicketPrinterPlugin.prototype, {
+    getOrderReceiptData(order, options) {
+        const result = super.getOrderReceiptData(...arguments);
+        if (result && result.extra_data && order) {
+            const sp = order.salesperson_id;
+            if (sp) {
+                result.extra_data.salesperson_name = sp.name || sp;
+            }
+        }
+        return result;
+    },
+
+    async printSaleDetailsReceipt({ webFallback = true, download = false } = {}) {
+        const generator = this.getGenerator({ models: this.data.models });
+        const saleDetails = await this.data.call(
+            "report.point_of_sale.report_saledetails",
+            "get_sale_details",
+            [false, false, false, [this.session.id]]
+        );
+        const data = generator.generateSaleDetailsData(saleDetails);
+
+        if (data && data.extra_data) {
+            data.extra_data.opening_balance = generator.formatCurrency(saleDetails.opening_balance || 0);
+            data.extra_data.cash_sales = generator.formatCurrency(saleDetails.cash_sales || 0);
+            data.extra_data.cash_moves_total = generator.formatCurrency(saleDetails.cash_moves_total || 0);
+            data.extra_data.current_cash_balance = generator.formatCurrency(saleDetails.current_cash_balance || 0);
+            data.extra_data.session_name = this.session?.name || saleDetails.session_name || "";
+            data.extra_data.cashier_name = (typeof this.pos.getCashierName === "function" ? this.pos.getCashierName() : "") || "";
+        }
+
+        const iframe = await this.generateIframe("point_of_sale.pos_sale_details_receipt", data);
+        return await this.printWithFallback({ iframe, webFallback, download });
+    },
+});

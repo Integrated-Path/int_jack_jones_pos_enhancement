@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Customer Order Receipt Header: Add Salesperson Name -->
+    <template id="pos_order_receipt_header_inherit_salesperson" inherit_id="point_of_sale.pos_order_receipt_header">
+        <xpath expr="//div[@name='cashier_name']" position="after">
+            <div t-if="extra_data.get('salesperson_name')" class="w-100 text-center mb-2" name="salesperson_name">
+                <span name="salesperson">Salesperson: </span><span class="salesperson-name fw-bold" t-out="extra_data['salesperson_name']"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- 2. Thermal X Report Receipt: Add Drawer Cash Balance -->
+    <template id="pos_sale_details_receipt_inherit_drawer_balance" inherit_id="point_of_sale.pos_sale_details_receipt">
+        <xpath expr="//t[@t-set='products'][1]" position="before">
+            <t t-if="extra_data.get('current_cash_balance')">
+                <div class="my-2 border-top border-bottom py-1">
+                    <div class="text-normal text-center text-bold mb-1">DRAWER CASH BALANCE</div>
+                    <table class="w-100 text-small">
+                        <tbody>
+                            <tr>
+                                <td class="text-start">Opening Cash:</td>
+                                <td class="text-end" t-out="extra_data.get('opening_balance', '0')"/>
+                            </tr>
+                            <tr>
+                                <td class="text-start">Cash Sales:</td>
+                                <td class="text-end" t-out="extra_data.get('cash_sales', '0')"/>
+                            </tr>
+                            <tr t-if="extra_data.get('cash_moves_total')">
+                                <td class="text-start">Cash In/Out:</td>
+                                <td class="text-end" t-out="extra_data.get('cash_moves_total')"/>
+                            </tr>
+                            <tr class="fw-bold">
+                                <td class="text-start">Expected Cash:</td>
+                                <td class="text-end" t-out="extra_data.get('current_cash_balance', '0')"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+            <div t-if="extra_data.get('cashier_name')" class="text-start text-small mb-2">
+                <span>Cashier: </span><span class="fw-bold" t-out="extra_data['cashier_name']"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

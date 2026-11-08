@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pos_session_sales_details_inherit_drawer_balance" inherit_id="point_of_sale.pos_session_sales_details">
+        <xpath expr="//div[@id='header']" position="after">
+            <div t-if="current_cash_balance is not None and (state == 'opened' or state == 'closing_control')" class="row mt-3 mb-2">
+                <div class="col-12">
+                    <div class="p-3 border rounded bg-light">
+                        <h5 class="fw-bold text-primary mb-2">Drawer Cash Status (Current Balance)</h5>
+                        <table class="table table-sm table-borderless mb-0">
+                            <tbody>
+                                <tr>
+                                    <td class="w-50"><strong>Opening Cash Balance:</strong></td>
+                                    <td class="text-end">
+                                        <span t-if="currency['position']">
+                                            <span t-out="opening_balance" t-options="{'widget': 'float', 'precision': currency['precision']}"/> <span t-out="currency['symbol']"/>
+                                        </span>
+                                        <span t-else="">
+                                            <span t-out="currency['symbol']"/> <span t-out="opening_balance" t-options="{'widget': 'float', 'precision': currency['precision']}"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="w-50"><strong>Total Cash Sales:</strong></td>
+                                    <td class="text-end">
+                                        <span t-if="currency['position']">
+                                            <span t-out="cash_sales" t-options="{'widget': 'float', 'precision': currency['precision']}"/> <span t-out="currency['symbol']"/>
+                                        </span>
+                                        <span t-else="">
+                                            <span t-out="currency['symbol']"/> <span t-out="cash_sales" t-options="{'widget': 'float', 'precision': currency['precision']}"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr t-if="cash_moves_total">
+                                    <td class="w-50"><strong>Cash In / Out:</strong></td>
+                                    <td class="text-end">
+                                        <span t-if="currency['position']">
+                                            <span t-out="cash_moves_total" t-options="{'widget': 'float', 'precision': currency['precision']}"/> <span t-out="currency['symbol']"/>
+                                        </span>
+                                        <span t-else="">
+                                            <span t-out="currency['symbol']"/> <span t-out="cash_moves_total" t-options="{'widget': 'float', 'precision': currency['precision']}"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="border-top fs-6">
+                                    <td class="w-50 fw-bold"><strong>Expected Cash in Drawer:</strong></td>
+                                    <td class="text-end fw-bold text-success">
+                                        <strong>
+                                            <span t-if="currency['position']">
+                                                <span t-out="current_cash_balance" t-options="{'widget': 'float', 'precision': currency['precision']}"/> <span t-out="currency['symbol']"/>
+                                            </span>
+                                            <span t-else="">
+                                                <span t-out="currency['symbol']"/> <span t-out="current_cash_balance" t-options="{'widget': 'float', 'precision': currency['precision']}"/>
+                                            </span>
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

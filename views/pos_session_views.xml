@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_session_form_inherit_x_report" model="ir.ui.view">
+        <field name="name">pos.session.form.inherit.x.report</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_print_x_report" 
+                        string="Print X Report" 
+                        type="object" 
+                        class="btn btn-secondary"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

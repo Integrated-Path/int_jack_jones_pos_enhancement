@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_pos_form_inherit_salesperson" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.salesperson</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="salesperson_id" widget="many2one_avatar"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_tree_inherit_salesperson" model="ir.ui.view">
+        <field name="name">pos.order.list.inherit.salesperson</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="pos_hr.view_pos_order_tree_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='employee_id']" position="after">
+                <field name="salesperson_id" widget="many2one_avatar" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_pos_order_search_inherit_salesperson" model="ir.ui.view">
+        <field name="name">pos.order.search.inherit.salesperson</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cashier']" position="after">
+                <field name="salesperson_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='by_cashier']" position="after">
+                <filter string="Salesperson" name="group_salesperson" domain="[]" context="{'group_by': 'salesperson_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

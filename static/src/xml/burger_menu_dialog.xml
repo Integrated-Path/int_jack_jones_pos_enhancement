@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="int_jack_jones_pos_enhancement.BurgerMenuDialog" t-inherit="point_of_sale.BurgerMenuDialog" t-inherit-mode="extension">
+        <xpath expr="//t[@t-name='close_register']" position="before">
+            <t t-call="point_of_sale.BurgerDialogMenuButton"
+               t-name="change_cashier"
+               dataIcon="'sync'"
+               onClick="() => this.changeCashier()"
+               btnLabel.translate="Change Cashier"
+               btnClasses="'btn-warning'"
+            />
+        </xpath>
+    </t>
+</templates>
