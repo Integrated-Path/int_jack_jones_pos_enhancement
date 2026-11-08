@@ -8,11 +8,15 @@ class HrEmployee(models.Model):
     @api.model
     def _load_pos_data_domain(self, data):
         # Allow all active employees in the company to be available for salesperson selection
-        company_id = data.get('pos.config', {}).get('company_id')
-        if not company_id and hasattr(data.get('pos.config'), 'company_id'):
-            company_id = data['pos.config'].company_id.id
-        elif isinstance(company_id, (list, tuple)):
-            company_id = company_id[0]
+        config = data.get('pos.config')
+        company_id = False
+        if config:
+            if hasattr(config, 'company_id'):
+                company_id = config.company_id.id
+            elif isinstance(config, dict):
+                company_id = config.get('company_id')
+                if isinstance(company_id, (list, tuple)):
+                    company_id = company_id[0]
 
         if company_id:
             return [('company_id', '=', company_id), ('active', '=', True)]
@@ -25,4 +29,3 @@ class HrEmployee(models.Model):
             if f not in fields:
                 fields.append(f)
         return fields
-
