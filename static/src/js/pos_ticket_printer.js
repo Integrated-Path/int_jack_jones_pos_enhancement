@@ -15,7 +15,7 @@ patch(PosTicketPrinterPlugin.prototype, {
         return result;
     },
 
-    async printSaleDetailsReceipt({ webFallback = true, download = false } = {}) {
+    async printSaleDetailsReceipt({ webFallback = true, download = false, cashierName = "" } = {}) {
         const generator = this.getGenerator({ models: this.data.models });
         const saleDetails = await this.data.call(
             "report.point_of_sale.report_saledetails",
@@ -31,7 +31,8 @@ patch(PosTicketPrinterPlugin.prototype, {
             data.extra_data.cash_moves_total = generator.formatCurrency(saleDetails.cash_moves_total || 0);
             data.extra_data.current_cash_balance = generator.formatCurrency(saleDetails.current_cash_balance || 0);
             data.extra_data.session_name = this.session?.name || saleDetails.session_name || "";
-            data.extra_data.cashier_name = (typeof this.pos.getCashierName === "function" ? this.pos.getCashierName() : "") || "";
+            // Safe cashier name retrieval (never call this.pos as it does not exist on Plugin)
+            data.extra_data.cashier_name = cashierName || this.session?.user_id?.name || "";
         }
 
         const iframe = await this.generateIframe("point_of_sale.pos_sale_details_receipt", data);

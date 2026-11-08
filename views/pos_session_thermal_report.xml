@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <!-- 80mm Thermal Receipt Paper Format -->
+        <!-- 58mm Thermal Receipt Paper Format (POS-58 Standard) -->
         <record id="paperformat_pos_session_thermal_80mm" model="report.paperformat">
-            <field name="name">POS Session Thermal 80mm</field>
+            <field name="name">POS Session Thermal 58mm</field>
             <field name="default" eval="False"/>
             <field name="format">custom</field>
-            <field name="page_width">80</field>
+            <field name="page_width">58</field>
             <field name="page_height">250</field>
             <field name="orientation">Portrait</field>
-            <field name="margin_top">2</field>
-            <field name="margin_bottom">2</field>
-            <field name="margin_left">2</field>
-            <field name="margin_right">2</field>
+            <field name="margin_top">1</field>
+            <field name="margin_bottom">1</field>
+            <field name="margin_left">1</field>
+            <field name="margin_right">1</field>
             <field name="header_line" eval="False"/>
             <field name="header_spacing">0</field>
             <field name="dpi">96</field>
@@ -20,7 +20,7 @@
 
         <!-- Thermal Report Action -->
         <record id="action_report_pos_session_thermal" model="ir.actions.report">
-            <field name="name">Z / X Report (Thermal 80mm)</field>
+            <field name="name">Z / X Report (Thermal 58mm)</field>
             <field name="model">pos.session</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">int_jack_jones_pos_enhancement.report_pos_thermal</field>
@@ -29,38 +29,38 @@
             <field name="binding_type">report</field>
         </record>
 
-        <!-- Thermal Report Template -->
+        <!-- Thermal Report Template (POS 58 Compact) -->
         <template id="report_pos_thermal">
             <t t-call="web.html_container">
                 <t t-foreach="reports_data" t-as="r">
                     <t t-set="session" t-value="r['session']"/>
                     <t t-set="details" t-value="r['details']"/>
                     <t t-set="format_amt" t-value="r['format_amt']"/>
-                    <div class="article" style="width: 72mm; margin: 0 auto; font-family: 'Courier New', Courier, monospace, sans-serif; font-size: 11px; line-height: 1.2; color: #000; padding: 2px;">
+                    <div class="article" style="width: 48mm; max-width: 48mm; margin: 0 auto; font-family: 'Courier New', Courier, monospace, sans-serif; font-size: 9px; line-height: 1.15; color: #000; padding: 1px; box-sizing: border-box;">
                         <!-- Header -->
-                        <div style="text-align: center; margin-bottom: 4px;">
+                        <div style="text-align: center; margin-bottom: 3px;">
                             <t t-set="logo_img" t-value="session.config_id.custom_logo or session.config_id.logo or session.company_id.logo"/>
                             <img t-if="logo_img"
                                  t-att-src="image_data_uri(logo_img)"
-                                 style="max-width: 140px; max-height: 60px; margin: 0 auto 2px; display: block;"/>
-                            <div style="font-size: 14px; font-weight: bold; text-transform: uppercase;">
+                                 style="max-width: 100px; max-height: 45px; margin: 0 auto 2px; display: block;"/>
+                            <div style="font-size: 11.5px; font-weight: bold; text-transform: uppercase;">
                                 <t t-out="session.company_id.name"/>
                             </div>
-                            <div style="font-size: 10px; font-weight: bold; letter-spacing: 1px;">
+                            <div style="font-size: 8.5px; font-weight: bold; letter-spacing: 0.5px;">
                                 BY SMART STEP
                             </div>
-                            <div t-if="session.config_id.name" style="font-size: 11px; margin-top: 2px;">
+                            <div t-if="session.config_id.name" style="font-size: 9px; margin-top: 1px;">
                                 <t t-out="session.config_id.name"/>
                             </div>
                         </div>
 
                         <!-- Report Title -->
-                        <div style="text-align: center; font-size: 13px; font-weight: bold; margin: 6px 0 2px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0;">
+                        <div style="text-align: center; font-size: 11px; font-weight: bold; margin: 4px 0 2px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 2px 0;">
                             <t t-out="r['report_title']"/>
                         </div>
 
                         <!-- Session Meta -->
-                        <div style="font-size: 10px; margin: 4px 0;">
+                        <div style="font-size: 8.5px; margin: 3px 0;">
                             <div><strong>Session: </strong><t t-out="session.name"/></div>
                             <div><strong>Cashier: </strong><t t-out="session.user_id.name"/></div>
                             <div><strong>Opened: </strong><t t-out="session.start_at" t-options="{'widget': 'datetime'}"/></div>
@@ -68,11 +68,11 @@
                         </div>
 
                         <!-- Drawer Cash Balance -->
-                        <div style="margin: 6px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 4px 0;">
-                            <div style="text-align: center; font-weight: bold; font-size: 11px; margin-bottom: 3px;">
+                        <div style="margin: 4px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0;">
+                            <div style="text-align: center; font-weight: bold; font-size: 9.5px; margin-bottom: 2px;">
                                 DRAWER CASH BALANCE
                             </div>
-                            <table style="width: 100%; font-size: 10.5px;">
+                            <table style="width: 100%; font-size: 8.5px;">
                                 <tbody>
                                     <tr>
                                         <td style="text-align: left;">Opening Cash:</td>
@@ -87,31 +87,31 @@
                                         <td style="text-align: right;"><t t-out="format_amt(details.get('cash_moves_total', 0))"/></td>
                                     </tr>
                                     <tr style="font-weight: bold; border-top: 1px dotted #000;">
-                                        <td style="text-align: left; padding-top: 2px;">Expected Cash:</td>
-                                        <td style="text-align: right; padding-top: 2px;"><t t-out="format_amt(details.get('current_cash_balance', 0))"/></td>
+                                        <td style="text-align: left; padding-top: 1px;">Expected Cash:</td>
+                                        <td style="text-align: right; padding-top: 1px;"><t t-out="format_amt(details.get('current_cash_balance', 0))"/></td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
 
                         <!-- Products Sold by Category -->
-                        <div t-if="details.get('products')" style="margin: 6px 0;">
-                            <div style="text-align: center; font-weight: bold; font-size: 11px; margin-bottom: 3px;">
+                        <div t-if="details.get('products')" style="margin: 4px 0;">
+                            <div style="text-align: center; font-weight: bold; font-size: 9.5px; margin-bottom: 2px;">
                                 SOLD
                             </div>
                             <t t-foreach="details['products']" t-as="category">
-                                <div style="font-weight: bold; font-size: 10.5px; margin-top: 4px; border-bottom: 1px dotted #888;">
+                                <div style="font-weight: bold; font-size: 8.5px; margin-top: 3px; border-bottom: 1px dotted #888;">
                                     <span style="float: left;"><t t-out="category.get('name')"/></span>
                                     <span style="float: right;"><t t-out="format_amt(category.get('total_paid', 0))"/></span>
                                     <div style="clear: both;"></div>
                                 </div>
-                                <table style="width: 100%; font-size: 9.5px; margin-bottom: 3px;">
+                                <table style="width: 100%; font-size: 8px; margin-bottom: 2px;">
                                     <tbody>
                                         <tr t-foreach="category.get('products', [])" t-as="line">
-                                            <td style="text-align: left; width: 65%;">
+                                            <td style="text-align: left; width: 62%;">
                                                 <t t-out="line.get('product_name')"/> x <t t-out="line.get('quantity')"/>
                                             </td>
-                                            <td style="text-align: right; width: 35%;">
+                                            <td style="text-align: right; width: 38%;">
                                                 <t t-out="format_amt(line.get('total_paid', 0))"/>
                                             </td>
                                         </tr>
@@ -121,18 +121,18 @@
                         </div>
 
                         <!-- Refunded Products -->
-                        <div t-if="details.get('refund_products')" style="margin: 6px 0; border-top: 1px dashed #000; padding-top: 4px;">
-                            <div style="text-align: center; font-weight: bold; font-size: 11px; margin-bottom: 3px;">
+                        <div t-if="details.get('refund_products')" style="margin: 4px 0; border-top: 1px dashed #000; padding-top: 3px;">
+                            <div style="text-align: center; font-weight: bold; font-size: 9.5px; margin-bottom: 2px;">
                                 REFUNDED
                             </div>
                             <t t-foreach="details['refund_products']" t-as="category">
-                                <table style="width: 100%; font-size: 9.5px;">
+                                <table style="width: 100%; font-size: 8px;">
                                     <tbody>
                                         <tr t-foreach="category.get('products', [])" t-as="line">
-                                            <td style="text-align: left; width: 65%;">
+                                            <td style="text-align: left; width: 62%;">
                                                 <t t-out="line.get('product_name')"/> x <t t-out="line.get('quantity')"/>
                                             </td>
-                                            <td style="text-align: right; width: 35%;">
+                                            <td style="text-align: right; width: 38%;">
                                                 <t t-out="format_amt(line.get('total_paid', 0))"/>
                                             </td>
                                         </tr>
@@ -142,11 +142,11 @@
                         </div>
 
                         <!-- Payments Breakdown -->
-                        <div t-if="details.get('payments')" style="margin: 6px 0; border-top: 1px dashed #000; padding-top: 4px;">
-                            <div style="text-align: center; font-weight: bold; font-size: 11px; margin-bottom: 3px;">
+                        <div t-if="details.get('payments')" style="margin: 4px 0; border-top: 1px dashed #000; padding-top: 3px;">
+                            <div style="text-align: center; font-weight: bold; font-size: 9.5px; margin-bottom: 2px;">
                                 PAYMENTS
                             </div>
-                            <table style="width: 100%; font-size: 10.5px;">
+                            <table style="width: 100%; font-size: 8.5px;">
                                 <tbody>
                                     <tr t-foreach="details['payments']" t-as="payment">
                                         <td style="text-align: left;"><t t-out="payment.get('name')"/></td>
@@ -157,11 +157,11 @@
                         </div>
 
                         <!-- Taxes Breakdown -->
-                        <div t-if="details.get('taxes')" style="margin: 6px 0; border-top: 1px dashed #000; padding-top: 4px;">
-                            <div style="text-align: center; font-weight: bold; font-size: 11px; margin-bottom: 3px;">
+                        <div t-if="details.get('taxes')" style="margin: 4px 0; border-top: 1px dashed #000; padding-top: 3px;">
+                            <div style="text-align: center; font-weight: bold; font-size: 9.5px; margin-bottom: 2px;">
                                 TAXES
                             </div>
-                            <table style="width: 100%; font-size: 10.5px;">
+                            <table style="width: 100%; font-size: 8.5px;">
                                 <tbody>
                                     <tr t-foreach="details['taxes']" t-as="tax">
                                         <td style="text-align: left;"><t t-out="tax.get('name')"/></td>
@@ -172,8 +172,8 @@
                         </div>
 
                         <!-- Total -->
-                        <div style="margin: 6px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 4px 0;">
-                            <table style="width: 100%; font-size: 12px; font-weight: bold;">
+                        <div style="margin: 4px 0; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0;">
+                            <table style="width: 100%; font-size: 10px; font-weight: bold;">
                                 <tbody>
                                     <tr>
                                         <td style="text-align: left;">TOTAL PAID:</td>
@@ -184,9 +184,9 @@
                         </div>
 
                         <!-- Footer -->
-                        <div style="text-align: center; font-size: 9.5px; margin-top: 8px; color: #444;">
+                        <div style="text-align: center; font-size: 8px; margin-top: 6px; color: #444;">
                             <div>Printed at <t t-out="datetime.datetime.now()" t-options="{'widget': 'datetime'}"/></div>
-                            <div style="margin-top: 2px;">*** END OF REPORT ***</div>
+                            <div style="margin-top: 1px;">*** END OF REPORT ***</div>
                         </div>
                     </div>
                 </t>

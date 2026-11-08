@@ -6,16 +6,24 @@ import { patch } from "@web/core/utils/patch";
 patch(PosStore.prototype, {
     async changeCashierWithXReport() {
         // 1. Sync pending orders first
-        const syncSuccess = await this.pushOrdersWithClosingPopup();
-        if (!syncSuccess) {
-            return;
+        try {
+            await this.syncAllOrders();
+        } catch (error) {
+            console.warn("Could not sync orders before changing cashier:", error);
         }
 
-        // 2. Print Y Report / Sales Details receipt automatically
+        // Capture current cashier name before resetting session
+        const cashierName = this.accessRight?.loggedCashier?.name || this.user?.name || "";
+
+        // 2. Print X Report / Sales Details receipt automatically
         try {
-            await this.ticketPrinter.printSaleDetailsReceipt({ webFallback: true, download: false });
+            await this.ticketPrinter.printSaleDetailsReceipt({
+                webFallback: true,
+                download: false,
+                cashierName: cashierName,
+            });
         } catch (error) {
-            console.error("Error printing Y Report on cashier change:", error);
+            console.error("Error printing X Report on cashier change:", error);
         }
 
         // 3. Reset connected cashier session
@@ -26,7 +34,10 @@ patch(PosStore.prototype, {
             this.resetCashier();
         }
 
-        // 4. Lock screen of POS instead of redirecting to backend
+        // 4. Small delay to ensure the browser print dialog pops up cleanly before screen change
+        await new Promise((resolve) => setTimeout(resolve, 400));
+
+        // 5. Lock screen of POS instead of redirecting to backend
         await this.showLoginScreen();
     },
 });
