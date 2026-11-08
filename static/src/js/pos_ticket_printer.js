@@ -25,7 +25,7 @@ patch(PosTicketPrinterPlugin.prototype, {
         const data = generator.generateSaleDetailsData(saleDetails);
 
         if (data && data.extra_data) {
-            data.extra_data.report_title = "Y Report";
+            data.extra_data.report_title = this.session?.state === "closed" ? "Z Report" : "X Report";
             data.extra_data.opening_balance = generator.formatCurrency(saleDetails.opening_balance || 0);
             data.extra_data.cash_sales = generator.formatCurrency(saleDetails.cash_sales || 0);
             data.extra_data.cash_moves_total = generator.formatCurrency(saleDetails.cash_moves_total || 0);

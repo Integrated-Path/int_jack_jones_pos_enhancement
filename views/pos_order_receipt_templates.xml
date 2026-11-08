@@ -9,13 +9,13 @@
         </xpath>
     </template>
 
-    <!-- 2. Thermal Sale Details Receipt: Change Title to Y Report -->
+    <!-- 2. Thermal Sale Details Receipt: Title (Z Report / X Report) -->
     <template id="pos_sale_details_receipt_inherit_title" inherit_id="point_of_sale.pos_sale_details_receipt">
         <xpath expr="//div[hasclass('text-large') and hasclass('text-center') and hasclass('text-bold')][1]" position="replace">
             <div class="text-large text-center text-bold">
                 <t t-if="extra_data.get('report_title')" t-out="extra_data['report_title']"/>
-                <t t-elif="extra_data.get('session_state') == 'closed'">Y Report (Close)</t>
-                <t t-else="">Y Report</t>
+                <t t-elif="extra_data.get('session_state') == 'closed'">Z Report</t>
+                <t t-else="">X Report</t>
             </div>
         </xpath>
     </template>

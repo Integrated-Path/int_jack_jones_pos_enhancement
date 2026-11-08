@@ -13,16 +13,7 @@ class PosSession(models.Model):
         return data
 
     def action_print_x_report(self):
-        """Print X Report (Mid-Day / Cashier shift report with current drawer balance)."""
+        """Print Z / X Report in 80mm thermal receipt format."""
         self.ensure_one()
-        return self.env.ref('point_of_sale.sale_details_report').with_context(force_x_report=True).report_action(
-            [],
-            data={
-                'date_start': False,
-                'date_stop': False,
-                'config_ids': self.config_id.ids,
-                'session_ids': self.ids,
-                'force_x_report': True,
-            }
-        )
+        return self.env.ref('int_jack_jones_pos_enhancement.action_report_pos_session_thermal').report_action(self)
 

@@ -31,6 +31,7 @@ Jack & Jones POS Enhancements (Odoo 20)
         'views/pos_session_views.xml',
         'views/pos_session_sales_details_templates.xml',
         'views/pos_order_receipt_templates.xml',
+        'views/pos_session_thermal_report.xml',
     ],
     'assets': {
         'point_of_sale._assets_pos': [
