@@ -9,7 +9,18 @@
         </xpath>
     </template>
 
-    <!-- 2. Thermal X Report Receipt: Add Drawer Cash Balance -->
+    <!-- 2. Thermal Sale Details Receipt: Change Title to Y Report -->
+    <template id="pos_sale_details_receipt_inherit_title" inherit_id="point_of_sale.pos_sale_details_receipt">
+        <xpath expr="//div[hasclass('text-large') and hasclass('text-center') and hasclass('text-bold')][1]" position="replace">
+            <div class="text-large text-center text-bold">
+                <t t-if="extra_data.get('report_title')" t-out="extra_data['report_title']"/>
+                <t t-elif="extra_data.get('session_state') == 'closed'">Y Report (Close)</t>
+                <t t-else="">Y Report</t>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- 3. Thermal Sale Details Receipt: Add Drawer Cash Balance -->
     <template id="pos_sale_details_receipt_inherit_drawer_balance" inherit_id="point_of_sale.pos_sale_details_receipt">
         <xpath expr="//t[@t-set='products'][1]" position="before">
             <t t-if="extra_data.get('current_cash_balance')">

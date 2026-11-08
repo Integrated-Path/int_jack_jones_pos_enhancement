@@ -11,11 +11,11 @@ patch(PosStore.prototype, {
             return;
         }
 
-        // 2. Print Mid-Day / Shift X Report
+        // 2. Print Y Report / Sales Details receipt automatically
         try {
-            await this.ticketPrinter.printSaleDetailsReceipt({ webFallback: true, download: true });
+            await this.ticketPrinter.printSaleDetailsReceipt({ webFallback: true, download: false });
         } catch (error) {
-            console.error("Error printing X Report on cashier change:", error);
+            console.error("Error printing Y Report on cashier change:", error);
         }
 
         // 3. Reset connected cashier session
@@ -26,8 +26,7 @@ patch(PosStore.prototype, {
             this.resetCashier();
         }
 
-        // 4. Return to backend view
-        this.redirectToBackend();
+        // 4. Lock screen of POS instead of redirecting to backend
+        await this.showLoginScreen();
     },
 });
-

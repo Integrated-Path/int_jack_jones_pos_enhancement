@@ -25,6 +25,7 @@ patch(PosTicketPrinterPlugin.prototype, {
         const data = generator.generateSaleDetailsData(saleDetails);
 
         if (data && data.extra_data) {
+            data.extra_data.report_title = "Y Report";
             data.extra_data.opening_balance = generator.formatCurrency(saleDetails.opening_balance || 0);
             data.extra_data.cash_sales = generator.formatCurrency(saleDetails.cash_sales || 0);
             data.extra_data.cash_moves_total = generator.formatCurrency(saleDetails.cash_moves_total || 0);
@@ -34,7 +35,8 @@ patch(PosTicketPrinterPlugin.prototype, {
         }
 
         const iframe = await this.generateIframe("point_of_sale.pos_sale_details_receipt", data);
-        return await this.printWithFallback({ iframe, webFallback, download });
+        // Force download=false so it always prints automatically (on both hardware printer and browser web fallback)
+        // rather than trying to generate a silent PNG download which is blocked on session closing
+        return await this.printWithFallback({ iframe, webFallback: true, download: false });
     },
 });
-
