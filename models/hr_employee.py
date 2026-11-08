@@ -25,3 +25,4 @@ class HrEmployee(models.Model):
             if f not in fields:
                 fields.append(f)
         return fields
+

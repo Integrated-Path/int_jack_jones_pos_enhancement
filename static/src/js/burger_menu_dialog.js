@@ -9,3 +9,4 @@ patch(BurgerMenuDialog.prototype, {
         await this.pos.changeCashierWithXReport();
     },
 });
+

@@ -30,3 +30,4 @@ patch(PosStore.prototype, {
         this.redirectToBackend();
     },
 });
+

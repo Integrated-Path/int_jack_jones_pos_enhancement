@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates id="template" xml:space="preserve">
-    <t t-name="int_jack_jones_pos_enhancement.ClosingPopup" t-inherit="point_of_sale.ClosingPopup" t-inherit-mode="extension">
-        <xpath expr="//button[contains(text(), 'Close Register')]" position="after">
+    <t t-name="int_jack_jones_pos_enhancement.ClosePosPopup" t-inherit="point_of_sale.ClosePosPopup" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='this.confirm']" position="after">
             <button class="button btn btn-warning" t-on-click="this.changeCashier" t-att-class="{'w-100': this.ui.isSmall}">Change Cashier</button>
         </xpath>
     </t>

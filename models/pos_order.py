@@ -30,3 +30,4 @@ class PosOrder(models.Model):
         if existing_order and 'salesperson_id' in order:
             existing_order.write({'salesperson_id': order.get('salesperson_id')})
         return order_id
+

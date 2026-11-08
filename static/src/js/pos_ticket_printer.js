@@ -37,3 +37,4 @@ patch(PosTicketPrinterPlugin.prototype, {
         return await this.printWithFallback({ iframe, webFallback, download });
     },
 });
+

@@ -36,3 +36,4 @@ class ReportSaleDetails(models.AbstractModel):
                     res['state'] = 'opened'
 
         return res
+

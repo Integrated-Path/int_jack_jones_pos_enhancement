@@ -2,7 +2,19 @@
 <templates id="template" xml:space="preserve">
     <t t-name="int_jack_jones_pos_enhancement.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
         <xpath expr="//SelectPartnerButton" position="after">
-            <SelectSalespersonButton salesperson="this.salesperson"/>
+            <button class="set-salesperson btn btn-lg lh-lg ms-1"
+                t-on-click="() => this.clickSelectSalesperson()"
+                t-attf-class="{{this.ui.isSmall and this.salesperson ? 'btn-outline-secondary active text-action' : 'btn-secondary'}} {{!this.ui.isSmall and 'text-truncate'}}"
+                title="Salesperson">
+                <t t-if="this.ui.isSmall"><i class="oi oi-filled w-100" data-icon="badge"/></t>
+                <div t-elif="this.salesperson" class="text-truncate text-action">
+                    <i class="oi oi-user me-1" aria-hidden="true"/>
+                    <t t-out="this.salesperson.name"/>
+                </div>
+                <t t-else="">
+                    <i class="oi oi-user me-1" aria-hidden="true"/>Salesperson
+                </t>
+            </button>
         </xpath>
     </t>
 </templates>

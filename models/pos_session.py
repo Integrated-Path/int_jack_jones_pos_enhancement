@@ -25,3 +25,4 @@ class PosSession(models.Model):
                 'force_x_report': True,
             }
         )
+
