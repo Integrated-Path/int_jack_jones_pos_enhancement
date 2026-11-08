@@ -26,10 +26,12 @@ patch(PosTicketPrinterPlugin.prototype, {
 
         if (data && data.extra_data) {
             data.extra_data.report_title = this.session?.state === "closed" ? "Z Report" : "X Report";
-            data.extra_data.opening_balance = generator.formatCurrency(saleDetails.opening_balance || 0);
-            data.extra_data.cash_sales = generator.formatCurrency(saleDetails.cash_sales || 0);
-            data.extra_data.cash_moves_total = generator.formatCurrency(saleDetails.cash_moves_total || 0);
-            data.extra_data.current_cash_balance = generator.formatCurrency(saleDetails.current_cash_balance || 0);
+            data.extra_data.opening_balance = generator.formatCurrency(saleDetails.opening_balance ?? 0);
+            data.extra_data.cash_sales = generator.formatCurrency(saleDetails.cash_sales ?? 0);
+            data.extra_data.cash_moves_total = generator.formatCurrency(saleDetails.cash_moves_total ?? 0);
+            data.extra_data.has_cash_moves = Boolean(saleDetails.cash_moves_total && saleDetails.cash_moves_total !== 0);
+            data.extra_data.current_cash_balance = generator.formatCurrency(saleDetails.current_cash_balance ?? 0);
+            data.extra_data.has_drawer_balance = true;
             data.extra_data.session_name = this.session?.name || saleDetails.session_name || "";
             // Safe cashier name retrieval (never call this.pos as it does not exist on Plugin)
             data.extra_data.cashier_name = cashierName || this.session?.user_id?.name || "";

@@ -3,52 +3,100 @@
     <!-- 1. Customer Order Receipt Header: Add Salesperson Name -->
     <template id="pos_order_receipt_header_inherit_salesperson" inherit_id="point_of_sale.pos_order_receipt_header">
         <xpath expr="//div[@name='cashier_name']" position="after">
-            <div t-if="extra_data.get('salesperson_name')" class="w-100 text-center mb-2" name="salesperson_name">
+            <div t-if="extra_data['salesperson_name']" class="w-100 text-center mb-2" name="salesperson_name">
                 <span name="salesperson">Salesperson: </span><span class="salesperson-name fw-bold" t-out="extra_data['salesperson_name']"/>
             </div>
         </xpath>
     </template>
 
-    <!-- 2. Thermal Sale Details Receipt: Title (Z Report / X Report) -->
+    <!-- 2. Thermal Sale Details Receipt: POS-58 Thermal Sizing (48mm printable) -->
+    <template id="pos_sale_details_receipt_inherit_pos58_style" inherit_id="point_of_sale.pos_sale_details_receipt">
+        <xpath expr="//head" position="inside">
+            <style>
+                @media print {
+                    @page {
+                        size: 58mm auto !important;
+                        margin: 0 !important;
+                    }
+                }
+                #pos-receipt {
+                    width: 48mm !important;
+                    max-width: 48mm !important;
+                    min-width: 48mm !important;
+                    margin: 0 auto !important;
+                    padding: 0 1mm !important;
+                    font-size: 10px !important;
+                    line-height: 1.2 !important;
+                    box-sizing: border-box !important;
+                    font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+                }
+                #pos-receipt .text-small {
+                    font-size: 8.5px !important;
+                    line-height: 11px !important;
+                }
+                #pos-receipt .text-normal {
+                    font-size: 9.5px !important;
+                    line-height: 12px !important;
+                }
+                #pos-receipt .text-large {
+                    font-size: 11px !important;
+                    line-height: 14px !important;
+                }
+                #pos-receipt table {
+                    width: 100% !important;
+                }
+                #pos-receipt .my-2 {
+                    margin-top: 4px !important;
+                    margin-bottom: 4px !important;
+                }
+                #pos-receipt .mb-3 {
+                    margin-bottom: 8px !important;
+                }
+            </style>
+        </xpath>
+    </template>
+
+    <!-- 3. Thermal Sale Details Receipt: Title (Z Report / X Report) -->
     <template id="pos_sale_details_receipt_inherit_title" inherit_id="point_of_sale.pos_sale_details_receipt">
         <xpath expr="//div[hasclass('text-large') and hasclass('text-center') and hasclass('text-bold')][1]" position="replace">
             <div class="text-large text-center text-bold">
-                <t t-if="extra_data.get('report_title')" t-out="extra_data['report_title']"/>
-                <t t-elif="extra_data.get('session_state') == 'closed'">Z Report</t>
+                <t t-if="extra_data['report_title']" t-out="extra_data['report_title']"/>
+                <t t-elif="extra_data['session_state'] == 'closed'">Z Report</t>
                 <t t-else="">X Report</t>
+            </div>
+            <div t-if="extra_data['session_name']" class="text-normal text-center text-bold mb-1">
+                <t t-out="extra_data['session_name']"/>
             </div>
         </xpath>
     </template>
 
-    <!-- 3. Thermal Sale Details Receipt: Add Drawer Cash Balance -->
+    <!-- 4. Thermal Sale Details Receipt: Add Drawer Cash Balance -->
     <template id="pos_sale_details_receipt_inherit_drawer_balance" inherit_id="point_of_sale.pos_sale_details_receipt">
         <xpath expr="//t[@t-set='products'][1]" position="before">
-            <t t-if="extra_data.get('current_cash_balance')">
-                <div class="my-2 border-top border-bottom py-1">
-                    <div class="text-normal text-center text-bold mb-1">DRAWER CASH BALANCE</div>
-                    <table class="w-100 text-small">
-                        <tbody>
-                            <tr>
-                                <td class="text-start">Opening Cash:</td>
-                                <td class="text-end" t-out="extra_data.get('opening_balance', '0')"/>
-                            </tr>
-                            <tr>
-                                <td class="text-start">Cash Sales:</td>
-                                <td class="text-end" t-out="extra_data.get('cash_sales', '0')"/>
-                            </tr>
-                            <tr t-if="extra_data.get('cash_moves_total')">
-                                <td class="text-start">Cash In/Out:</td>
-                                <td class="text-end" t-out="extra_data.get('cash_moves_total')"/>
-                            </tr>
-                            <tr class="fw-bold">
-                                <td class="text-start">Expected Cash:</td>
-                                <td class="text-end" t-out="extra_data.get('current_cash_balance', '0')"/>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </t>
-            <div t-if="extra_data.get('cashier_name')" class="text-start text-small mb-2">
+            <div t-if="extra_data['current_cash_balance']" class="my-2 border-top border-bottom py-1">
+                <div class="text-normal text-center text-bold mb-1">DRAWER CASH BALANCE</div>
+                <table class="w-100 text-small">
+                    <tbody>
+                        <tr>
+                            <td class="text-start">Opening Cash:</td>
+                            <td class="text-end" t-out="extra_data['opening_balance']"/>
+                        </tr>
+                        <tr>
+                            <td class="text-start">Cash Sales:</td>
+                            <td class="text-end" t-out="extra_data['cash_sales']"/>
+                        </tr>
+                        <tr t-if="extra_data['has_cash_moves']">
+                            <td class="text-start">Cash In/Out:</td>
+                            <td class="text-end" t-out="extra_data['cash_moves_total']"/>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td class="text-start">Expected Cash:</td>
+                            <td class="text-end" t-out="extra_data['current_cash_balance']"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div t-if="extra_data['cashier_name']" class="text-start text-small mb-2">
                 <span>Cashier: </span><span class="fw-bold" t-out="extra_data['cashier_name']"/>
             </div>
         </xpath>
