@@ -10,4 +10,57 @@ patch(ClosePosPopup.prototype, {
         }
         await this.pos.changeCashierWithXReport();
     },
+
+    async closeSession() {
+        this.pos.accessRight.forgetConnectedCashier();
+        const syncSuccess = await this.pos.pushOrdersWithClosingPopup();
+        if (!syncSuccess) {
+            return;
+        }
+
+        try {
+            const context = {
+                device_identifier: this.pos.device.identifier,
+            };
+            const amountByPaymentMethod = Object.entries(this.state.payments).reduce(
+                (acc, [id, { counted }]) => {
+                    acc[id] = this.pos.parseCurrency(counted);
+                    return acc;
+                },
+                {}
+            );
+            const response = await this.pos.data.call(
+                "pos.session",
+                "close_session_from_ui",
+                [this.pos.session.id, amountByPaymentMethod],
+                { context }
+            );
+            if (!response.status) {
+                return this.handleClosingError(response);
+            }
+
+            this.pos.session.state = "closed";
+            try {
+                await this.postCloseSession();
+                const cashierName =
+                    this.pos.accessRight?.loggedCashier?.name ||
+                    this.pos.user?.name ||
+                    "";
+                await this.pos.ticketPrinter.printSaleDetailsReceipt({
+                    webFallback: true,
+                    download: false,
+                    cashierName: cashierName,
+                });
+            } catch (error) {
+                console.error("Error printing Z Report on session close:", error);
+            } finally {
+                // Ensure browser print dialog or kiosk spooling finishes before router.close() navigates away
+                await new Promise((resolve) => setTimeout(resolve, 800));
+                this.pos.resetCashier();
+                this.pos.router.close();
+            }
+        } finally {
+            localStorage.removeItem(`pos.session.${odoo.pos_config_id}`);
+        }
+    },
 });
