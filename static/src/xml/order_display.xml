@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="int_jack_jones_pos_enhancement.OrderDisplay" t-inherit="point_of_sale.OrderDisplay" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('order-summary')]//div[hasclass('fs-3')]" position="before">
+            <div class="d-flex justify-content-between w-100 fs-6 text-muted total-items-row">
+                <span>Total Items</span>
+                <span class="total-items-qty fw-bold" t-out="this.order.formattedTotalItemQuantity"/>
+            </div>
+            <div t-if="this.order.hasDiscountOrLoyalty" class="d-flex justify-content-between w-100 fs-6 text-muted before-discount-row">
+                <span>Before Discount</span>
+                <span class="before-discount-amount" t-out="this.order.currencyTotalBeforeDiscount"/>
+            </div>
+            <div t-if="this.order.hasDiscountOrLoyalty" class="d-flex justify-content-between w-100 fs-6 text-success discount-row">
+                <span>Discount</span>
+                <span class="discount-amount">-<t t-out="this.order.currencyTotalDiscount"/></span>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('order-summary')]//div[hasclass('fs-3')]/span[1]" position="replace">
+            <span t-if="this.order.hasDiscountOrLoyalty">After Discount</span>
+            <span t-else="">Total</span>
+        </xpath>
+    </t>
+</templates>

@@ -44,6 +44,7 @@ Jack & Jones POS Enhancements (Odoo 20)
             'int_jack_jones_pos_enhancement/static/src/xml/control_buttons.xml',
             'int_jack_jones_pos_enhancement/static/src/xml/burger_menu_dialog.xml',
             'int_jack_jones_pos_enhancement/static/src/xml/closing_popup.xml',
+            'int_jack_jones_pos_enhancement/static/src/xml/order_display.xml',
         ],
     },
     'installable': True,
