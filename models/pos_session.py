@@ -8,8 +8,9 @@ class PosSession(models.Model):
     @api.model
     def _load_pos_data_models(self, config):
         data = super()._load_pos_data_models(config)
-        if 'hr.employee' not in data:
-            data.append('hr.employee')
+        for model_name in ('hr.employee', 'product.pricelist.employee.rule'):
+            if model_name not in data:
+                data.append(model_name)
         return data
 
     def action_print_x_report(self):

@@ -3,8 +3,8 @@
     <!-- 1. Customer Order Receipt Header: Add Salesperson Name -->
     <template id="pos_order_receipt_header_inherit_salesperson" inherit_id="point_of_sale.pos_order_receipt_header">
         <xpath expr="//div[@name='cashier_name']" position="after">
-            <div t-if="extra_data['salesperson_name']" class="w-100 text-center mb-2" name="salesperson_name">
-                <span name="salesperson">Salesperson: </span><span class="salesperson-name fw-bold" t-out="extra_data['salesperson_name']"/>
+            <div t-if="extra_data and extra_data.get('salesperson_name')" class="w-100 text-center mb-2" name="salesperson_name">
+                <span name="salesperson">Salesperson: </span><span class="salesperson-name fw-bold" t-out="extra_data.get('salesperson_name')"/>
             </div>
         </xpath>
     </template>

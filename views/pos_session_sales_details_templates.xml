@@ -60,6 +60,38 @@
                 </div>
             </div>
         </xpath>
+        <xpath expr="//div[@id='sales']" position="before">
+            <t t-if="salesperson_summary">
+                <div class="row mt-3 mb-2">
+                    <div class="col-12">
+                        <h5 class="fw-bold mb-2">Sales by Salesperson</h5>
+                        <table class="table table-sm table-bordered mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Salesperson</th>
+                                    <th class="text-end">Orders</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="salesperson_summary" t-as="sp">
+                                    <td t-out="sp['name']"/>
+                                    <td class="text-end" t-out="sp['orders_count']"/>
+                                    <td class="text-end">
+                                        <span t-if="currency['position']">
+                                            <span t-out="sp['total']" t-options="{'widget': 'float', 'precision': currency['precision']}"/> <span t-out="currency['symbol']"/>
+                                        </span>
+                                        <span t-else="">
+                                            <span t-out="currency['symbol']"/> <span t-out="sp['total']" t-options="{'widget': 'float', 'precision': currency['precision']}"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </xpath>
     </template>
 </odoo>
 

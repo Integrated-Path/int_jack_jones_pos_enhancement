@@ -45,6 +45,24 @@ class ReportSaleDetails(models.AbstractModel):
                     res['session_state'] = 'opened'
                     res['state'] = 'opened'
 
+        if not session_ids:
+            date_start, date_stop = self._get_date_start_and_date_stop(date_start, date_stop)
+        domain = self._get_domain(date_start, date_stop, config_ids, session_ids, **kwargs)
+        orders_for_sp = self.env['pos.order'].search(domain).filtered(lambda o: o.state != 'cancel')
+        sp_map = {}
+        for order in orders_for_sp:
+            sp = order.salesperson_id
+            if not sp:
+                continue
+            entry = sp_map.setdefault(sp.id, {
+                'name': sp.name,
+                'orders_count': 0,
+                'total': 0.0,
+            })
+            entry['orders_count'] += 1
+            entry['total'] += order.amount_total
+        res['salesperson_summary'] = sorted(sp_map.values(), key=lambda x: (-x['total'], x['name']))
+
         return res
 
 

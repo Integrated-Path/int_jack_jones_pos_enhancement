@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_pricelist_view_inherit_employee_discount" model="ir.ui.view">
+        <field name="name">product.pricelist.form.inherit.employee.discount</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='pricelist_settings']" position="inside">
+                <field name="is_employee_pricelist"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Employee Discount Rules" name="employee_discount_rules" invisible="not is_employee_pricelist">
+                    <field name="employee_rule_ids">
+                        <list editable="bottom">
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="employee_id"/>
+                            <field name="discount_percent"/>
+                            <field name="monthly_discount_limit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                            <field name="monthly_discount_used" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                            <field name="monthly_discount_remaining" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

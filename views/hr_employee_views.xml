@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_pos_discount" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.pos.discount</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='settings_group']" position="inside">
+                <group string="Employee Monthly Discount" name="pos_employee_discount">
+                    <field name="pos_currency_id" invisible="1"/>
+                    <field name="pos_discount_percent"/>
+                    <field name="pos_monthly_discount_limit" widget="monetary" options="{'currency_field': 'pos_currency_id'}"/>
+                    <field name="pos_monthly_discount_used" widget="monetary" options="{'currency_field': 'pos_currency_id'}"/>
+                    <field name="pos_monthly_discount_remaining" widget="monetary" options="{'currency_field': 'pos_currency_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
