@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <!-- Replace deceptive 'Cash' default button text with clear 'Select Payment' when no payment lines exist -->
+    <t t-name="int_jack_jones_pos_enhancement.PaymentScreenValidate" t-inherit="point_of_sale.PaymentScreenValidate" t-inherit-mode="extension">
+        <xpath expr="//span[@t-out='this.payment_methods_from_config[0].name']" position="replace">
+            <span>Select Payment</span>
+        </xpath>
+    </t>
+
+    <!-- Add prominent button on top of Payment Methods to open Payment Selection wizard anytime -->
+    <t t-name="int_jack_jones_pos_enhancement.PaymentScreenMethods" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('paymentmethods-container')]" position="before">
+            <button type="button" 
+                    class="btn btn-outline-primary btn-lg w-100 mb-2 py-2 d-flex align-items-center justify-content-center gap-2 fw-bold shadow-sm"
+                    t-on-click="() => this.showPaymentMethodSelectionPopup()">
+                <i class="fa fa-th-large" aria-hidden="true"/>
+                <span>Choose Payment Method</span>
+            </button>
+        </xpath>
+    </t>
+</templates>

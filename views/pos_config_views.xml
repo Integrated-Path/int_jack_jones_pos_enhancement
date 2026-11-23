@@ -6,21 +6,23 @@
         <field name="inherit_id" ref="point_of_sale.view_pos_config_kanban"/>
         <field name="arch" type="xml">
             <xpath expr="//kanban" position="inside">
+                <field name="dashboard_cash_payment"/>
+                <field name="dashboard_card_payment"/>
                 <field name="dashboard_cash_balance"/>
                 <field name="dashboard_credit_balance"/>
             </xpath>
             <xpath expr="//div[hasclass('col-12') and hasclass('col-md-6')][.//t[@t-set='statistics']]" position="inside">
                 <div class="row">
                     <div class="col-5">
-                        <span>Cash Balance</span>
+                        <span>Payment in Cash</span>
                     </div>
-                    <field name="dashboard_cash_balance" class="col-7" widget="monetary"/>
+                    <field name="dashboard_cash_payment" class="col-7" widget="monetary"/>
                 </div>
                 <div class="row">
                     <div class="col-5">
-                        <span>Credit Balance</span>
+                        <span>Payment in Card</span>
                     </div>
-                    <field name="dashboard_credit_balance" class="col-7" widget="monetary"/>
+                    <field name="dashboard_card_payment" class="col-7" widget="monetary"/>
                 </div>
             </xpath>
         </field>
