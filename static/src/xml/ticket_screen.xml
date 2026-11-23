@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="int_jack_jones_pos_enhancement.TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('control-buttons')]" position="before">
+            <div t-if="this.canManagerChangePayment(_selectedSyncedOrder)" class="pb-2">
+                <button type="button"
+                        class="control-button btn btn-primary btn-lg lh-lg w-100 fw-bold d-flex align-items-center justify-content-center gap-2"
+                        t-on-click="() => this.onClickChangePaymentMethod(_selectedSyncedOrder)">
+                    <i class="fa fa-exchange" aria-hidden="true"/>
+                    <span>Change Payment Method</span>
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>

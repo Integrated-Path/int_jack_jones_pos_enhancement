@@ -37,6 +37,7 @@ Jack & Jones POS Enhancements (Odoo 20)
         'views/pos_session_sales_details_templates.xml',
         'views/pos_order_receipt_templates.xml',
         'views/pos_session_thermal_report.xml',
+        'wizard/pos_order_change_payment_wizard_views.xml',
     ],
     'assets': {
         'point_of_sale._assets_pos': [
@@ -51,6 +52,8 @@ Jack & Jones POS Enhancements (Odoo 20)
             'int_jack_jones_pos_enhancement/static/src/js/login_screen.js',
             'int_jack_jones_pos_enhancement/static/src/js/payment_selection_popup.js',
             'int_jack_jones_pos_enhancement/static/src/js/payment_screen.js',
+            'int_jack_jones_pos_enhancement/static/src/js/order_details_dialog.js',
+            'int_jack_jones_pos_enhancement/static/src/js/ticket_screen.js',
             'int_jack_jones_pos_enhancement/static/src/xml/control_buttons.xml',
             'int_jack_jones_pos_enhancement/static/src/xml/burger_menu_dialog.xml',
             'int_jack_jones_pos_enhancement/static/src/xml/closing_popup.xml',
@@ -59,6 +62,8 @@ Jack & Jones POS Enhancements (Odoo 20)
             'int_jack_jones_pos_enhancement/static/src/xml/login_screen.xml',
             'int_jack_jones_pos_enhancement/static/src/xml/payment_selection_popup.xml',
             'int_jack_jones_pos_enhancement/static/src/xml/payment_screen.xml',
+            'int_jack_jones_pos_enhancement/static/src/xml/order_details_dialog.xml',
+            'int_jack_jones_pos_enhancement/static/src/xml/ticket_screen.xml',
         ],
     },
     'installable': True,

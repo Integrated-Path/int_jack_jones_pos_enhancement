@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="int_jack_jones_pos_enhancement.OrderDetailsDialog" t-inherit="point_of_sale.OrderDetailsDialog" t-inherit-mode="extension">
+        <xpath expr="//button[@t-if='this.pos.canEditPayment(order)']" position="replace">
+            <button t-if="this.canManagerChangePayment"
+                    t-on-click="() => this.openChangePaymentMethodPopup()"
+                    class="btn btn-primary d-flex align-items-center justify-content-center position-absolute top-0 end-0">
+                <i class="fa fa-exchange me-1" aria-hidden="true"/>
+                <span t-if="!this.ui.isSmall">Change Payment</span>
+            </button>
+        </xpath>
+    </t>
+</templates>

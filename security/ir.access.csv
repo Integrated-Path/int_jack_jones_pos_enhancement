@@ -2,3 +2,5 @@ id,name,model_id,group_id/id,operation,domain
 access_product_pricelist_employee_rule_pos_user,product.pricelist.employee.rule.pos.user,product.pricelist.employee.rule,point_of_sale.group_pos_user,r,
 access_product_pricelist_employee_rule_pos_manager,product.pricelist.employee.rule.pos.manager,product.pricelist.employee.rule,point_of_sale.group_pos_manager,crud,
 access_product_pricelist_employee_rule_sales_manager,product.pricelist.employee.rule.sales.manager,product.pricelist.employee.rule,sales_team.group_sale_manager,crud,
+access_pos_order_change_payment_wizard_manager,pos.order.change.payment.wizard.manager,pos.order.change.payment.wizard,point_of_sale.group_pos_manager,crud,
+access_pos_order_change_payment_wizard_line_manager,pos.order.change.payment.wizard.line.manager,pos.order.change.payment.wizard.line,point_of_sale.group_pos_manager,crud,

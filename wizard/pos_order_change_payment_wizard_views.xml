@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_order_change_payment_wizard_form" model="ir.ui.view">
+        <field name="name">pos.order.change.payment.wizard.form</field>
+        <field name="model">pos.order.change.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Payment Method">
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="session_id"/>
+                        <field name="current_payment_summary"/>
+                    </group>
+                    <group>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="allowed_payment_method_ids" invisible="1"/>
+                        <field name="amount_total" widget="monetary"/>
+                        <field name="new_total_amount" widget="monetary"/>
+                        <field name="difference_amount" widget="monetary"
+                               decoration-danger="difference_amount != 0"
+                               decoration-success="difference_amount == 0"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="allowed_payment_method_ids" column_invisible="1"/>
+                        <field name="payment_method_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="amount" widget="monetary" sum="Total"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="reason" placeholder="e.g. Cashier selected Cash instead of Card"/>
+                </group>
+                <footer>
+                    <button name="action_confirm"
+                            string="Change Payment Method"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
