@@ -2,8 +2,10 @@
 <templates id="template" xml:space="preserve">
     <!-- Replace deceptive 'Cash' default button text with clear 'Select Payment' when no payment lines exist -->
     <t t-name="int_jack_jones_pos_enhancement.PaymentScreenValidate" t-inherit="point_of_sale.PaymentScreenValidate" t-inherit-mode="extension">
-        <xpath expr="//span[@t-out='this.payment_methods_from_config[0].name']" position="replace">
-            <span>Select Payment</span>
+        <xpath expr="//button/t[@t-else]" position="replace">
+            <t t-else="">
+                <span>Select Payment</span>
+            </t>
         </xpath>
     </t>
 
