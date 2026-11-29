@@ -24,9 +24,15 @@
             <field name="model">pos.session</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">int_jack_jones_pos_enhancement.report_pos_thermal</field>
+            <field name="print_report_name">(('Z REPORT' if object.state == 'closed' else 'X REPORT') + ' ' + ((object.stop_at or object.start_at or object.create_date).strftime('%Y-%m-%d')) + ' SESSION ' + (object.name or '').replace('/', ' '))</field>
             <field name="paperformat_id" ref="paperformat_pos_session_thermal_80mm"/>
             <field name="binding_model_id" ref="point_of_sale.model_pos_session"/>
             <field name="binding_type">report</field>
+        </record>
+
+        <!-- Set dynamic filename on standard Point of Sale Sales Details Report -->
+        <record id="point_of_sale.sale_details_report" model="ir.actions.report">
+            <field name="print_report_name">('SALES DETAILS ' + ((object.stop_at or object.start_at or object.create_date).strftime('%Y-%m-%d')) + ' SESSION ' + (object.name or '').replace('/', ' '))</field>
         </record>
 
         <!-- Thermal Report Template (POS 58 Compact) -->

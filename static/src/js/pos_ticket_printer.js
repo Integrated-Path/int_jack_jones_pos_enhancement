@@ -38,7 +38,28 @@ patch(PosTicketPrinterPlugin.prototype, {
             data.extra_data.cashier_name = cashierName || this.session?.user_id?.name || "";
         }
 
+        const reportPrefix = this.session?.state === "closed" ? "Z REPORT" : "X REPORT";
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        const dateStr = `${yyyy}-${mm}-${dd}`;
+        const rawSessionName = (this.session?.name || saleDetails.session_name || "").replace(/\//g, " ").trim();
+        const configName = (this.config?.name || "").replace(/\//g, " ").trim();
+        const sessionLabel =
+            configName && !rawSessionName.toLowerCase().includes(configName.toLowerCase())
+                ? `${configName} ${rawSessionName}`.trim()
+                : rawSessionName;
+        const printFileTitle = `${reportPrefix} ${dateStr} SESSION ${sessionLabel}`.trim();
+        const originalDocTitle = document.title;
+        document.title = printFileTitle;
+
         const iframe = await this.generateIframe("point_of_sale.pos_sale_details_receipt", data);
+        try {
+            if (iframe?.contentDocument) {
+                iframe.contentDocument.title = printFileTitle;
+            }
+        } catch (_) {}
         // Force download=false so it always prints automatically (on both hardware printer and browser web fallback)
         // rather than trying to generate a silent PNG download which is blocked on session closing
         const printResult = await this.printWithFallback({ iframe, webFallback: true, download: false });
@@ -49,6 +70,7 @@ patch(PosTicketPrinterPlugin.prototype, {
             const finish = () => {
                 if (!finished) {
                     finished = true;
+                    document.title = originalDocTitle;
                     window.removeEventListener("afterprint", finish);
                     resolve();
                 }
