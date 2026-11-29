@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Jack & Jones - POS Enhancements',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Point of Sale',
     'summary': 'Change Cashier with X Report & Salesperson selection on POS for Jack & Jones',
     'description': """
