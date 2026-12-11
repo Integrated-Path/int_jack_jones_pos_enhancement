@@ -17,12 +17,12 @@ class PosConfig(models.Model):
     )
     # Kept for backward compatibility
     dashboard_cash_balance = fields.Monetary(
-        string='Payment in Cash',
+        string='Dashboard Cash Balance',
         compute='_compute_dashboard_balances',
         currency_field='currency_id',
     )
     dashboard_credit_balance = fields.Monetary(
-        string='Payment in Card',
+        string='Dashboard Credit Balance',
         compute='_compute_dashboard_balances',
         currency_field='currency_id',
     )

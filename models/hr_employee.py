@@ -10,6 +10,7 @@ class HrEmployee(models.Model):
 
     pos_currency_id = fields.Many2one(
         'res.currency',
+        string="POS Currency",
         related='company_id.currency_id',
         readonly=True,
     )
