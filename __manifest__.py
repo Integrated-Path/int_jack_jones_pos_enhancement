@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Jack & Jones - POS Enhancements',
-    'version': '20.0.1.0.2',
+    'version': '1.0',
     'category': 'Point of Sale',
     'summary': 'Change Cashier with X Report & Salesperson selection on POS for Jack & Jones',
     'description': """
@@ -24,6 +24,7 @@ Jack & Jones POS Enhancements (Odoo 20)
         'point_of_sale',
         'pos_hr',
         'hr',
+        'stock',
         'int_jack_jones_pos_print',
     ],
     'data': [
@@ -38,6 +39,7 @@ Jack & Jones POS Enhancements (Odoo 20)
         'views/pos_order_receipt_templates.xml',
         'views/pos_session_thermal_report.xml',
         'wizard/pos_order_change_payment_wizard_views.xml',
+        'views/product_stock_report_views.xml',
     ],
     'assets': {
         'point_of_sale._assets_pos': [

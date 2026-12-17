@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inventory > Reporting > Stock  (/odoo/stock-report) -->
+    <record id="product_product_stock_tree_extra_fields" model="ir.ui.view">
+        <field name="name">product.product.stock.list.extra.fields</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <field name="display_name" position="after">
+                <field name="default_code" string="Internal Reference" optional="show"/>
+                <field name="product_template_variant_value_ids" string="Attributes"
+                       widget="many2many_tags" optional="show"
+                       groups="product.group_product_variant"/>
+                <field name="barcode" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>
