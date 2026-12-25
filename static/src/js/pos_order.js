@@ -177,6 +177,11 @@ patch(PosOrder.prototype, {
     },
 
     setPricelist(pricelist) {
+        for (const line of this.lines || []) {
+            if (line.price_type === "original") {
+                line._manual_discount = false;
+            }
+        }
         const res = super.setPricelist(...arguments);
         this.recomputeEmployeeDiscount();
         return res;

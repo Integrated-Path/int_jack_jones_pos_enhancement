@@ -45,6 +45,14 @@ patch(PosStore.prototype, {
         this._notifyEmployeeDiscountStatus(this.getOrder());
     },
 
+    async setDiscountFromUI(line, val) {
+        if (line) {
+            line._is_pricelist_discount = false;
+            line._manual_discount = true;
+        }
+        return await super.setDiscountFromUI(...arguments);
+    },
+
     setPartnerToCurrentOrder(partner) {
         super.setPartnerToCurrentOrder(...arguments);
         this._notifyEmployeeDiscountStatus(this.getOrder());
