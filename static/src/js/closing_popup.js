@@ -6,13 +6,6 @@ import { patch } from "@web/core/utils/patch";
 patch(ClosePosPopup.prototype, {
     getInitialState() {
         const initialState = super.getInitialState(...arguments);
-        // Require the cashier to physically count and enter the exact cash amount
-        if (this.pos.config.cash_control && this.props.default_cash_details) {
-            const defaultCashId = this.props.default_cash_details.id;
-            if (initialState.payments[defaultCashId]) {
-                initialState.payments[defaultCashId].counted = "0";
-            }
-        }
         // Always pre-fill non-cash payment methods (e.g. V/M Card) with their expected POS total
         for (const pm of this.props.non_cash_payment_methods || []) {
             initialState.payments[pm.id] = {
