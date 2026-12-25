@@ -5,6 +5,32 @@ from odoo import models, fields
 class PosConfig(models.Model):
     _inherit = 'pos.config'
 
+    def _get_opening_balance(self):
+        """Read the live posted GL balance of the POS Cash journal's default account
+        so opening cash automatically reflects cash transfers (or untransferred cash)."""
+        self.ensure_one()
+        cash_pm = self.sudo()._get_cash_payment_method()
+        if not cash_pm or not cash_pm.journal_id or not cash_pm.journal_id.default_account_id:
+            return super()._get_opening_balance()
+
+        journal = cash_pm.journal_id.sudo()
+        company = journal.company_id
+        domain = [
+            ('account_id', '=', journal.default_account_id.id),
+            ('company_id', '=', company.id),
+            ('parent_state', '=', 'posted'),
+        ]
+        if journal.currency_id and journal.currency_id != company.currency_id:
+            domain.append(('currency_id', '=', journal.currency_id.id))
+            agg = 'amount_currency:sum'
+        else:
+            agg = 'balance:sum'
+
+        res = self.env['account.move.line'].sudo()._read_group(domain, aggregates=[agg])
+        balance = (res[0][0] or 0.0) if res else 0.0
+        currency = journal.currency_id or company.currency_id
+        return currency.round(balance) if currency else balance
+
     dashboard_cash_payment = fields.Monetary(
         string='Payment in Cash',
         compute='_compute_dashboard_balances',
