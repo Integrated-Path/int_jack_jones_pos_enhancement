@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="int_jack_jones_pos_enhancement.PivotRenderer" t-inherit="web.PivotRenderer" t-inherit-mode="extension">
+        <!-- 1. Header: span 4 left columns on upper header rows, and show Reference / Product Name / Size / Colour on the bottom header row -->
+        <xpath expr="//thead/tr/t/th[@t-else='']" position="replace">
+            <t t-if="this.isProductDecoupled and row_index === 0 and cell_index === 0">
+                <t t-if="cell.height > 1">
+                    <th t-att-colspan="4" t-att-rowspan="cell.height - 1" class="border-0 bg-100 fw-normal"/>
+                </t>
+                <t t-else="">
+                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Reference</th>
+                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Product Name</th>
+                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Size</th>
+                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Colour</th>
+                </t>
+            </t>
+            <th t-else="" t-att-colspan="cell.width" t-att-rowspan="cell.height" class="border-0 bg-100 fw-normal" t-att-class="{ 'border-0': cell_index != 0 }"/>
+        </xpath>
+
+        <xpath expr="//thead/tr/t[@t-foreach='row']" position="before">
+            <t t-if="this.isProductDecoupled and row_index === this.table.headers.length - 1 and this.table.headers.length > 1">
+                <th class="bg-view text-muted fw-semibold text-nowrap border-top">Reference</th>
+                <th class="bg-view text-muted fw-semibold text-nowrap border-top">Product Name</th>
+                <th class="bg-view text-muted fw-semibold text-nowrap border-top">Size</th>
+                <th class="bg-view text-muted fw-semibold text-nowrap border-top">Colour</th>
+            </t>
+        </xpath>
+
+        <!-- 2. Body: split product_id rows into 4 separate columns; span colspan=4 on Total and non-product rows -->
+        <xpath expr="//tbody/tr/t[@t-call='web.PivotHeader.title']" position="replace">
+            <t t-if="this.isProductRow(row)">
+                <t t-set="parts" t-value="this.getProductParts(row)"/>
+                <t t-set="padding" t-value="5 + row.indent * 30"/>
+                <th
+                    class="bg-view text-nowrap cursor-pointer fw-normal user-select-none"
+                    t-att-class="{
+                        o_pivot_header_cell_closed: row.isLeaf,
+                        o_pivot_header_cell_opened: !row.isLeaf,
+                    }"
+                    t-attf-style="{{
+                        this.l10n.direction === 'ltr'
+                            ? 'padding-left: ' + padding + 'px;'
+                            : 'padding-right: ' + padding + 'px;'
+                    }}"
+                    t-att-data-tooltip="row.label"
+                    t-attf-data-tooltip-position="{{ this.l10n.direction === 'ltr' ? 'right' : 'left' }}"
+                    t-on-pointerdown.capture.stop.synthetic=""
+                    t-on-click.stop.synthetic="(ev) => this.onHeaderClick(ev, row, false)"
+                >
+                    <i class="oi me-1" t-att-class="{'oi-filled': row.isLeaf}" t-attf-data-icon="{{ row.isLeaf ? 'add_box' : 'indeterminate_check_box' }}"/>
+                    <span t-out="parts.reference"/>
+                </th>
+                <th
+                    class="bg-view text-nowrap cursor-pointer fw-normal user-select-none"
+                    t-on-pointerdown.capture.stop.synthetic=""
+                    t-on-click.stop.synthetic="(ev) => this.onHeaderClick(ev, row, false)"
+                >
+                    <span t-out="parts.name"/>
+                </th>
+                <th
+                    class="bg-view text-nowrap cursor-pointer fw-normal user-select-none"
+                    t-on-pointerdown.capture.stop.synthetic=""
+                    t-on-click.stop.synthetic="(ev) => this.onHeaderClick(ev, row, false)"
+                >
+                    <span t-out="parts.size"/>
+                </th>
+                <th
+                    class="bg-view text-nowrap cursor-pointer fw-normal user-select-none"
+                    t-on-pointerdown.capture.stop.synthetic=""
+                    t-on-click.stop.synthetic="(ev) => this.onHeaderClick(ev, row, false)"
+                >
+                    <span t-out="parts.color"/>
+                </th>
+            </t>
+            <t t-elif="this.isProductDecoupled">
+                <t t-set="padding" t-value="5 + row.indent * 30"/>
+                <th
+                    colspan="4"
+                    class="bg-view text-nowrap cursor-pointer fw-normal user-select-none"
+                    t-att-class="{
+                        o_pivot_header_cell_closed: row.isLeaf,
+                        o_pivot_header_cell_opened: !row.isLeaf,
+                    }"
+                    t-attf-style="{{
+                        this.l10n.direction === 'ltr'
+                            ? 'padding-left: ' + padding + 'px;'
+                            : 'padding-right: ' + padding + 'px;'
+                    }}"
+                    t-att-data-tooltip="row.label"
+                    t-attf-data-tooltip-position="{{ this.l10n.direction === 'ltr' ? 'right' : 'left' }}"
+                    t-on-pointerdown.capture.stop.synthetic=""
+                    t-on-click.stop.synthetic="(ev) => this.onHeaderClick(ev, row, false)"
+                >
+                    <i class="oi me-1" t-att-class="{'oi-filled': row.isLeaf}" t-attf-data-icon="{{ row.isLeaf ? 'add_box' : 'indeterminate_check_box' }}"/>
+                    <span t-out="row.title"/>
+                </th>
+            </t>
+            <t t-else="" t-call="web.PivotHeader.title"
+                cell="row"
+                isXAxis="false"
+                isInHead="false"/>
+        </xpath>
+    </t>
+
+</templates>
