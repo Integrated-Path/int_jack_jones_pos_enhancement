@@ -1,8 +1,8 @@
 /** @odoo-module */
 
 import { signal } from "@odoo/owl";
+import { _t } from "@web/core/l10n/translation";
 import { download } from "@web/core/network/download";
-import { _t } from "@web/core/utils/translation";
 import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { PivotRenderer } from "@web/views/pivot/pivot_renderer";
