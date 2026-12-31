@@ -4,18 +4,20 @@
     <t t-name="int_jack_jones_pos_enhancement.PivotRenderer" t-inherit="web.PivotRenderer" t-inherit-mode="extension">
         <!-- 1. Header: span 4 left columns on upper header rows, and show Reference / Product Name / Size / Colour on the bottom header row -->
         <xpath expr="//thead/tr/t/th[@t-else='']" position="replace">
-            <t t-if="this.isProductDecoupled and row_index === 0 and cell_index === 0">
-                <t t-if="cell.height > 1">
-                    <th t-att-colspan="4" t-att-rowspan="cell.height - 1" class="border-0 bg-100 fw-normal"/>
+            <t t-else="">
+                <t t-if="this.isProductDecoupled and row_index === 0 and cell_index === 0">
+                    <t t-if="cell.height > 1">
+                        <th t-att-colspan="4" t-att-rowspan="cell.height - 1" class="border-0 bg-100 fw-normal"/>
+                    </t>
+                    <t t-else="">
+                        <th class="bg-view text-muted fw-semibold text-nowrap border-top">Reference</th>
+                        <th class="bg-view text-muted fw-semibold text-nowrap border-top">Product Name</th>
+                        <th class="bg-view text-muted fw-semibold text-nowrap border-top">Size</th>
+                        <th class="bg-view text-muted fw-semibold text-nowrap border-top">Colour</th>
+                    </t>
                 </t>
-                <t t-else="">
-                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Reference</th>
-                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Product Name</th>
-                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Size</th>
-                    <th class="bg-view text-muted fw-semibold text-nowrap border-top">Colour</th>
-                </t>
+                <th t-else="" t-att-colspan="cell.width" t-att-rowspan="cell.height" class="border-0 bg-100 fw-normal" t-att-class="{ 'border-0': cell_index != 0 }"/>
             </t>
-            <th t-else="" t-att-colspan="cell.width" t-att-rowspan="cell.height" class="border-0 bg-100 fw-normal" t-att-class="{ 'border-0': cell_index != 0 }"/>
         </xpath>
 
         <xpath expr="//thead/tr/t[@t-foreach='row']" position="before">
