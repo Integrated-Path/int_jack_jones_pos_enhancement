@@ -42,7 +42,7 @@ Jack & Jones POS Enhancements (Odoo 20)
         'views/product_stock_report_views.xml',
     ],
     'assets': {
-        'web.assets_backend': [
+        'web.assets_backend_lazy': [
             'int_jack_jones_pos_enhancement/static/src/js/pos_order_report_pivot.js',
             'int_jack_jones_pos_enhancement/static/src/xml/pos_order_report_pivot.xml',
         ],
